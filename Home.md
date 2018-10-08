@@ -2,7 +2,7 @@
 ### Old EC2
 [Link](http://ec2-52-60-168-207.ca-central-1.compute.amazonaws.com:8080/jenkins/)
 
-MSA builds and analysis on admin-screening-service and tech-screening-service
+MSA builds and analysis on admin-screening-service and tech-screening-service. SonarQube is setup within this EC2 due to memory space capacity.
 * SonarQube analysis
 * JUnit testing
 * Slack notifications 
@@ -11,7 +11,7 @@ MSA builds and analysis on admin-screening-service and tech-screening-service
 ### New EC2
 [Link](http://ec2-54-89-224-207.compute-1.amazonaws.com:8080/)
 
-Need to be careful on EC2 running out of memory (due to the number of docker containers that are running)
+This EC2 contains the build for microservices. This includes Spring Cloud Config, Netflix Eureka, Netflix Zuul, admin-screening service, and tech-screening service. The front-end Angular project is also built and deployed in an S3 bucket. Need to be careful on EC2 running out of memory (due to the number of docker containers that are running). Best practice is to stop running containers and then build your jobs.
 * Docker images and containers are run here
   * Manually built docker images and built them
   * environment variables:
