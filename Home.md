@@ -31,6 +31,10 @@ Need to be careful on EC2 running out of memory (due to the number of docker con
 ## Resources
 [Jenkinsfile](https://jenkins.io/doc/book/pipeline/jenkinsfile/)
 
+[Dockerfile](https://docs.docker.com/engine/reference/builder/#usage)
+
 [Kubernetes](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/)
+
+
 
 
