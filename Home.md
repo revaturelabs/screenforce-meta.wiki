@@ -16,8 +16,8 @@ Need to be careful on EC2 running out of memory (due to the number of docker con
   * Manually built docker images and built them
   * environment variables:
     * docker run -e 
-* Running in the background (detached state)
-  * Include ‘-d’ when running 
+  * Running in the background (detached state)
+    * Include ‘-d’ when running 
 * Jenkinsfile scripts to fetch and build microservices
 * S3 plugin 
   * deploying angular bundled dist folder (static folder) into an S3 bucket
