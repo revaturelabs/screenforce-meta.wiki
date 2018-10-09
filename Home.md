@@ -29,6 +29,18 @@ To run admin-screening-service and tech-screening-service setup these environmen
 * CALIBER_EUREKA_SERVER_URL="{insert EC2 url}:8761/eureka" 
 * Check Gitlab caliber-configurations repository for additional Eureka environment variables.
 
+To setup Spring Cloud Config locally:
+* CALIBER_CONFIG_GIT_URI="https://gitlab.com/revalution/caliber-configuration.git"
+* CALIBER_CONFIG_GIT_USERNAME={insert Gitlab username}
+* CALIBER_CONFIG_GIT_PASSWORD={insert Gitlab password}
+
+To setup Netflix Eureka locally:
+* CALIBER_CONFIG_SERVER_URL={Spring Cloud Config server url}
+
+To setup Netflix Zuul locally:
+* CALIBER_CONFIG_SERVER_URL="{Spring Cloud Config server url}"
+* CALIBER_EUREKA_SERVER_URL="{Netflix Eureka server url}/eureka" 
+
 ## Swagger Docs
 [admin-screening-service ](https://s3.amazonaws.com/caliber-screening/swagger/admin-screening/Swagger+UI.html)
 
