@@ -25,7 +25,7 @@ This EC2 contains the build for microservices. This includes Spring Cloud Config
 ## Running locally
 If MSA is setup (Spring Cloud Config, Netflix Eureka, Netflix Zuul) in EC2.
 To run admin-screening-service and tech-screening-service setup these environment variables:
-* CALIBER_CONFIG_SERVER_URL="{insert EC2 url}:8888"
+* SCREENFORCE_CONFIG_SERVER_URL="{insert EC2 url}:8888"
 * CALIBER_EUREKA_SERVER_URL="{insert EC2 url}:8761/eureka" 
 * Check Gitlab caliber-configurations repository for additional Eureka environment variables.
 
@@ -35,7 +35,7 @@ To setup Spring Cloud Config locally:
 * CALIBER_CONFIG_GIT_PASSWORD={insert Gitlab password}
 
 To setup Netflix Eureka locally:
-* CALIBER_CONFIG_SERVER_URL={Spring Cloud Config server url}
+* SCREENFORCE_CONFIG_SERVER_URL={Spring Cloud Config server url}
 
 To setup Netflix Zuul locally:
 * CALIBER_CONFIG_SERVER_URL="{Spring Cloud Config server url}"
