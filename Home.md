@@ -41,6 +41,11 @@ To setup Netflix Zuul locally:
 * CALIBER_CONFIG_SERVER_URL="{Spring Cloud Config server url}"
 * CALIBER_EUREKA_SERVER_URL="{Netflix Eureka server url}/eureka" 
 
+## UI
+The ScreenForce UI is built in Jenkins. This is done through a Jenkinsfile which will pull the repository from a Github branch, build it (ng-import, ng-build --base-href {file-path of S3 bucket}) and then deploy it to the bucket. This will convert our Angular project into static files (in the dist folder) which is integrated easily within S3.
+
+[S3 bucket link](https://s3.amazonaws.com/caliber-screening/jobs/caliber-screen-ui/25/dist/screening-ui-gen/index.html)
+
 ## Swagger Docs
 [admin-screening-service ](https://s3.amazonaws.com/caliber-screening/swagger/admin-screening/Swagger+UI.html)
 
