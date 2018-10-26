@@ -41,6 +41,54 @@ To setup Netflix Zuul locally:
 * CALIBER_CONFIG_SERVER_URL="{Spring Cloud Config server url}"
 * CALIBER_EUREKA_SERVER_URL="{Netflix Eureka server url}/eureka" 
 
+## Log4j2
+As of 10/18 , the configuration for log4j2 is as follows:
+* to file : TRACE, INFO, ERROR, FATAL and DEBUG
+* to console: ALL
+
+In addition, there will be appender that is used to append to socket that looks like this. 
+The host value is filled in when docker runs. (This will only work Unix based OS)
+
+**Changes to port has to be reflected in Splunk** 
+```
+<Socket name="socket" host="${env:SPLUNK_URL}" port="15000">
+ <PatternLayout pattern="%p: %m%n" charset="UTF-8" />
+</Socket>
+```
+
+Rolling Appender is currently used to log until it hits 100MB before it is compressed, with a max of 20 files. After 20, it will start overwriting the files. 
+Each file will be stored in a folder based on yyyy-MM.
+```
+<RollingFile name="trace" fileName="./logs/app-trace.log" 
+filePattern="logs/$${date:yyyy-MM}/app-%d{MM-dd-yyyy}-trace.log.gz">
+ <PatternLayout>
+  <Pattern>%d [%t] %p %c - %m%n</Pattern>
+ </PatternLayout>
+ <Policies>
+ <!-- Ref Trigger Policy of Log4j2 -->
+  <OnStartupTriggeringPolicy />
+  <TimeBasedTriggeringPolicy />
+  <SizeBasedTriggeringPolicy size="100 MB" />
+ </Policies>
+ <DefaultRolloverStrategy max="20" />
+</RollingFile>
+```
+
+## Splunk
+[Link](http://18.207.187.255:8000)
+
+To add/change port Splunk: ( We are currently using TCP for our webservices )
+1. Login and Proceed to Settings
+2. In Settings select Data Inputs
+3. From Data Inputs, click on TCP and hit add new
+4. Setting for TCP is:  
+    * Desired port number 
+    * Sourcetype (ie. log4j)
+    * App context(searching)
+    * Host is how the host would be displayed (we are using IP)
+
+5. Review and Submit
+
 ## UI
 The ScreenForce UI is built in Jenkins. This is done through a Jenkinsfile which will pull the repository from a Github branch, build it (ng-import, ng-build --base-href {file-path of S3 bucket}) and then deploy it to the bucket. This will convert our Angular project into static files (in the dist folder) which is integrated easily within S3.
 
@@ -58,6 +106,10 @@ The ScreenForce UI is built in Jenkins. This is done through a Jenkinsfile which
 [Dockerfile](https://docs.docker.com/engine/reference/builder/#usage)
 
 [Kubernetes](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/)
+
+[Log4j2](https://logging.apache.org/log4j/2.x/)
+
+[Splunk](http://docs.splunk.com/Documentation)
 
 
 
