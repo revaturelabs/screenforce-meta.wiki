@@ -22,6 +22,8 @@ This EC2 contains the build for microservices. This includes Spring Cloud Config
 * S3 plugin 
   * deploying angular bundled dist folder (static folder) into an S3 bucket
 
+
+
 ## Running locally
 If MSA is setup (Spring Cloud Config, Netflix Eureka, Netflix Zuul) in EC2.
 To run admin-screening-service and tech-screening-service setup these environment variables:
@@ -51,6 +53,7 @@ The Jenkins pipeline encompasses 6 steps, providing for continuous delivery
 * Code Analysis - This runs the SonarQube analysis tool installed on the server for the source code and the compiled binaries of the build.
   - SonarQube will either be running from the project's POM file or the sonar-project.properties file.
   - Currently the Screening Admin Service and the Tech Screening Service use the POM file for sonarqube analysis and JaCoCo to create the test coverage report that sonarqube uses.
+  - the pipeline uses the maven goal for sonar to provide for automated detection of sources and binaries, as well as detection of JaCoCo coverage file.
 ```
   <sonar.projectKey>screenforce:screening-admin-service</sonar.projectKey>
   <sonar.projectName>Screenforce Screening Admin Service</sonar.projectName>
