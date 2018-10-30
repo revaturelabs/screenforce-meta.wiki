@@ -36,6 +36,13 @@ Use the names given here as the naming convention for the services to keep with 
 
 * If the pipeline build cannot locate container or image for pipeline, use the associated pipeline command directly in the EC2. If this is done you may need to use the place where jenkins pulls the git repos(/var/lib/jenkins/workspace) to properly run the dockerfile or pull the repo yourself to the home directory and build the image from there.
 
+* **Jenkins will run out of space if images are mishandled and you end up with a surplus of dangling images or intermediate containers made in the normal course of docker usage. In this case Jenkins might shut down its own build executors to save space and builds will no longer run.**
+   - Use `sudo docker image prune` to clear out images not using a container, this should free up enough space to reactivate Jenkins' build executor
+   - Be careful with prune so as to not destroy any containers or images you need as the prune command can be used with images, containers, and volumes
+   - https://docs.docker.com/engine/reference/commandline/image_prune/
+   - https://docs.docker.com/engine/reference/commandline/system_prune/
+   - https://docs.docker.com/engine/reference/commandline/container_prune/
+   - https://docs.docker.com/engine/reference/commandline/volume_prune/
 
 ## Running locally
 If MSA is setup (Spring Cloud Config, Netflix Eureka, Netflix Zuul) in EC2.
