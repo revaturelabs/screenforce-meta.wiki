@@ -12,16 +12,29 @@ MSA builds and analysis on admin-screening-service and tech-screening-service. S
 [Link](http://ec2-54-210-14-237.compute-1.amazonaws.com:8080/)
 
 This EC2 contains the build for microservices. This includes Spring Cloud Config, Netflix Eureka, Netflix Zuul, admin-screening service, and tech-screening service. The front-end Angular project is also built and deployed in an S3 bucket. Need to be careful on EC2 running out of memory (due to the number of docker containers that are running). Best practice is to stop running containers and then build your jobs.
-* Docker images and containers are run here
-  * Manually built docker images and built them
-  * environment variables:
-    * docker run -e 
-  * Running in the background (detached state)
-    * Include ‘-d’ when running 
+* Docker images are built here by the Jenkins pipeline and containers for the developer environment are run
+  - environment variables:
+    - if you include more environment variables with your image, it should be included in the build arguments and integrated by the dockerfile
 * Jenkinsfile scripts to fetch and build microservices
+ - [Jenkins Pipeline](https://github.com/revaturelabs/screenforce-meta/wiki/Home#jenkins)
 * S3 plugin 
   * deploying angular bundled dist folder (static folder) into an S3 bucket
 
+* Test environment containers running for each service
+Use the names given here as the naming convention for the services to keep with what the pipeline refers to.
+  - screenforce-config
+     - uses image revaturedocker/screenforce:screenforce-config
+  - screenforce-eureka
+     - uses image revaturedocker/screenforce:screenforce-eureka
+  - screenforce-zuul
+     - uses image revaturedocker/screenforce:screenforce-zuul
+  - screening-admin-service
+     - uses image revaturedocker/screenforce:screening-admin-service
+  - tech-screening-service
+     - uses image revaturedocker/screenforce:tech-screening-service
+  - there are 5 stopped containers left over from before the dockerfiles were further implemented, these are manually made containers and were kept in case they needed to be studied if the dockerfiles had some inconsistency. They can be removed if the services are all running properly and the dockerfiles are in a stable state.
+
+* If the pipeline build cannot locate container or image for pipeline, use the associated pipeline command directly in the EC2. If this is done you may need to use the place where jenkins pulls the git repos(/var/lib/jenkins/workspace) to properly run the dockerfile or pull the repo yourself to the home directory and build the image from there.
 
 
 ## Running locally
