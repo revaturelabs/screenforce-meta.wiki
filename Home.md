@@ -41,6 +41,50 @@ To setup Netflix Zuul locally:
 * CALIBER_CONFIG_SERVER_URL="{Spring Cloud Config server url}"
 * CALIBER_EUREKA_SERVER_URL="{Netflix Eureka server url}/eureka" 
 
+## Jenkins
+The Jenkins pipeline encompasses 6 steps, providing for continuous delivery
+* Git Checkout - this will checkout a specific branch from the repository for use in the pipeline.
+  - This branch should be changed to reflect the current development branch that DevOps is testing from
+  - `git branch: '(branch name)', url: '(repo url)'`
+* Maven Package - This runs the maven goals for "clean" and "package".
+  - Maven 'package' also runs unit tests so it will fail the build if the Java unit tests do not pass.
+* Code Analysis - This runs the SonarQube analysis tool installed on the server for the source code and the compiled binaries of the build.
+  - SonarQube will either be running from the project's POM file or the sonar-project.properties file.
+  - Currently the Screening Admin Service and the Tech Screening Service use the POM file for sonarqube analysis and JaCoCo to create the test coverage report that sonarqube uses.
+```
+  <sonar.projectKey>screenforce:screening-admin-service</sonar.projectKey>
+  <sonar.projectName>Screenforce Screening Admin Service</sonar.projectName>
+  <sonar.projectVersion>2.1</sonar.projectVersion>
+  <sonar.sourceEncoding>UTF-8</sonar.sourceEncoding>
+```
+
+* Docker Build - This step stops and removes the old development container and prepares a new image from the Dockerfile in the repository. It is important to tag the new image correctly so that it can be uploaded to the private docker repo.
+a typical Docker build will consist of:
+`sudo docker build --rm -t (repository url):(microservice tag) --build-arg (environment variable) .`
+  - '--rm' removes the inbetween containers that docker makes when building the final image, this is crucial for saving space if docker is run after every git push.
+  - '-t' is used to properly mark the image to associate it with the private repo.
+  - '--build-arg' is needed to be able to pass an environment variable when the image is built. This way the image can be deployed remotely by packaging the necessary environment variable(s) with it. If more than one variable is needed for a build use another --build-arg. These are made to match up with the dockerfile ARG command.
+
+* Docker Push
+  - To make the images remotely deployable they get uploaded to a private docker hub repo. Any orchestration setup should be set up to pull and deploy from this repo through the dockerhub webhook in the repository
+  - https://hub.docker.com/r/revaturedocker/screenforce/
+
+* Docker Run
+  - In addition to building the docker images and pushing them up to the hub repo, the pipeline will also redeploy the test environment that is used from the EC2. 
+  - **It is important that certain named images and containers exist or else the build fails when they cannot be found to be acted upon.** If this happens you can manually make the images/containers again using the docker commands through SSH or you can comment out the relevant parts of the pipeline if you fear the new build may be too unstable for even the dev environment.
+  - When preparing to build the new image, the pipeline will first stop the currently running container for that service as well as remove it and the associated image. It does this so that it can safely delete the old image while it still has a given name. Docker will move the name to the new image and force us to delete the old image manually if we don't do it here.
+```
+  stop (service container name)
+  rm (service container name)
+  rmi (repo URL):(service tag)
+```
+  - Once the image is created with the proper tags it is then run with a port binding in the test environment
+
+  - `sudo docker run -p (host port):(container port) -d=true --name (consistent name for container) (image name):(image tag)`
+
+    - '-d' makes the container detached, if this isn't included that Jenkins job will hang while it is stuck running the service
+    - Container name should be the same as the tag for the service in the repository, to keep convention.
+
 ## Log4j2
 As of 10/18 , the configuration for log4j2 is as follows:
 * to file : TRACE, INFO, ERROR, FATAL and DEBUG
