@@ -16,7 +16,7 @@ This EC2 contains the build for microservices. This includes Spring Cloud Config
   - environment variables:
     - if you include more environment variables with your image, it should be included in the build arguments and integrated by the dockerfile
 * Jenkinsfile scripts to fetch and build microservices
- - [Jenkins Pipeline](https://github.com/revaturelabs/screenforce-meta/wiki/Home#jenkins)
+  - [Jenkins Pipeline](https://github.com/revaturelabs/screenforce-meta/wiki/Home#jenkins)
 * S3 plugin 
   * deploying angular bundled dist folder (static folder) into an S3 bucket
 
