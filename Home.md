@@ -76,10 +76,11 @@ The Jenkins pipeline encompasses 6 steps, providing for continuous delivery
 
 * Docker Build - This step stops and removes the old development container and prepares a new image from the Dockerfile in the repository. It is important to tag the new image correctly so that it can be uploaded to the private docker repo.
 a typical Docker build will consist of:
-`sudo docker build --rm -t (repository url):(microservice tag) --build-arg (environment variable) .`
-  - '--rm' removes the inbetween containers that docker makes when building the final image, this is crucial for saving space if docker is run after every git push.
-  - '-t' is used to properly mark the image to associate it with the private repo.
-  - '--build-arg' is needed to be able to pass an environment variable when the image is built. This way the image can be deployed remotely by packaging the necessary environment variable(s) with it. If more than one variable is needed for a build use another --build-arg. These are made to match up with the dockerfile ARG command.
+
+  - `sudo docker build --rm -t (repository url):(microservice tag) --build-arg (environment variable) .`
+    - '--rm' removes the inbetween containers that docker makes when building the final image, this is crucial for saving space if docker is run after every git push.
+    - '-t' is used to properly mark the image to associate it with the private repo.
+    - '--build-arg' is needed to be able to pass an environment variable when the image is built. This way the image can be deployed remotely by packaging the necessary environment variable(s) with it. If more than one variable is needed for a build use another --build-arg. These are made to match up with the dockerfile ARG command.
 
 * Docker Push
   - To make the images remotely deployable they get uploaded to a private docker hub repo. Any orchestration setup should be set up to pull and deploy from this repo through the dockerhub webhook in the repository
