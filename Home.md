@@ -33,6 +33,9 @@ Use the names given here as the naming convention for the services to keep with 
   - tech-screening-service
      - uses image revaturedocker/screenforce:tech-screening-service
   - there are 5 stopped containers left over from before the dockerfiles were further implemented, these are manually made containers and were kept in case they needed to be studied if the dockerfiles had some inconsistency. They can be removed if the services are all running properly and the dockerfiles are in a stable state.
+    - you can examine images with `sudo docker history (image name/id)`
+    - For further examining the images you can enter their bash with `sudo docker exec -it (container name/id) bin/ash`
+      - alpine based images have their shell in bin/ash, while ubuntu uses bin/bash, keep in mind what the base images of the container you are looking at is.
 
 * If the pipeline build cannot locate container or image for pipeline, use the associated pipeline command directly in the EC2. If this is done you may need to use the place where jenkins pulls the git repos(/var/lib/jenkins/workspace) to properly run the dockerfile or pull the repo yourself to the home directory and build the image from there.
 
