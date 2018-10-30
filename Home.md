@@ -122,6 +122,8 @@ filePattern="logs/$${date:yyyy-MM}/app-%d{MM-dd-yyyy}-trace.log.gz">
 ```
 
 ## Splunk
+Splunk is where all the logs of each web-service will be sent to as well as Jenkin stats.
+Further implementation like Spring Sleuth, would be good for high traffic filtering. 
 [Link](http://18.207.187.255:8000)
 
 To add/change port Splunk: ( We are currently using TCP for our webservices )
@@ -133,7 +135,6 @@ To add/change port Splunk: ( We are currently using TCP for our webservices )
     * Sourcetype (ie. log4j)
     * App context(searching)
     * Host is how the host would be displayed (we are using IP)
-
 5. Review and Submit
 
 ## UI
