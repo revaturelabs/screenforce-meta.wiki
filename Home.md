@@ -145,22 +145,6 @@ filePattern="logs/$${date:yyyy-MM}/app-%d{MM-dd-yyyy}-trace.log.gz">
 </RollingFile>
 ```
 
-## Splunk
-Splunk is where all the logs of each web-service will be sent to as well as Jenkin stats.
-Further implementation like Spring Sleuth, would be good for high traffic filtering. 
-[Link](http://18.207.187.255:8000)
-
-To add/change port Splunk: ( We are currently using TCP for our webservices )
-1. Login and Proceed to Settings
-2. In Settings select Data Inputs
-3. From Data Inputs, click on TCP and hit add new
-4. Setting for TCP is:  
-    * Desired port number 
-    * Sourcetype (ie. log4j)
-    * App context(searching)
-    * Host is how the host would be displayed (we are using IP)
-5. Review and Submit
-
 ## UI
 The ScreenForce UI is built in Jenkins. This is done through a Jenkinsfile which will pull the repository from a Github branch, build it (ng-import, ng-build --base-href {file-path of S3 bucket}) and then deploy it to the bucket. This will convert our Angular project into static files (in the dist folder) which is integrated easily within S3.
 
@@ -170,6 +154,20 @@ The ScreenForce UI is built in Jenkins. This is done through a Jenkinsfile which
 [admin-screening-service ](https://s3.amazonaws.com/caliber-screening/swagger/admin-screening/Swagger+UI.html)
 
 [tech-screening-service](https://s3.amazonaws.com/caliber-screening/swagger/tech-screening/Swagger+UI.html)
+
+## JaCoCo/Emma/Sonar Cloud
+JACOCO/EMMA
+
+The dependencies for JACOCO should be placed in the pom.xml 
+To run the tests you can run the application with Maven Clean or within the terminal where the project is located. 
+To do this input ==> mvn clean test
+You will need to have your maven installed and integrated into your environments.
+To get to the index.html page. Service location\target\jacoco-ut\index.html
+Sonar Cloud
+
+The dependencies and plugin should be placed within the pom.xml
+To run the tests from the terminal use ==> mvn clean verify -P sonar \-Dsonar.host.url=https://sonarcloud.io \-Dsonar.organization=revaturelabs-screenforce \-Dsonar.login={Login}
+Replace {Login} with your specific key or one that is provided to you.
 
 
 ## Resources
