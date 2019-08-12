@@ -17,4 +17,10 @@ For detailed instructions, visit https://github.com/mateodelnorte/meta.
 
 ## MSA setup
 
+If you are using Spring Tool Suite or Eclipse, open the `screenforce-meta` directory as a new workspace and import the Discovery, Gateway, Config, Tech Screening, Screening Admin, and Reporting services as existing Maven projects. 
+
+### Infrastructure Services
+
+### Business Services
+
 ## UI setup
