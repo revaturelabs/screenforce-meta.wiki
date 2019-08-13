@@ -21,9 +21,9 @@ If you are using Spring Tool Suite or Eclipse, open the `screenforce-meta` direc
 
 ### Infrastructure Services
 
-Create a SCREENFORCE_EUREKA_SERVER_URL environment variable and set it to localhost:8761. 
-
+Create a SCREENFORCE_EUREKA_SERVER_URL environment variable and set it to `http://localhost:8761/eureka/`. 
 Start the screenforce-discovery service as the service registry and confirm that it is running on port 8761. 
+Start the screenforce-gateway service and confirm that it is running on port 8081 and aware of the Eureka server. 
 
 ### Business Services
 
