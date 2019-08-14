@@ -27,4 +27,7 @@ Start the screenforce-gateway service and confirm that it is running on port 808
 
 ### Business Services
 
+Start the screening-admin, tech-screening, and screening-report services and confirm that their endpoints are accessible through the screenforce-gateway service. 
+The endpoints for all of these services are documented and available for manual testing with Swagger UI. View these docs at `localhost:8081/{service url}/swagger-ui.html`. 
+
 ## UI setup
