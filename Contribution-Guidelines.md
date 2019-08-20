@@ -1,6 +1,16 @@
 ## Gitflow
 
+Each repository in screenforce-meta has `master`, `staging`, and `dev` branches which are managed by the product owner and operations team. The `sledgehammer`branch belongs to the product owner and should not be touched.
+
+During your iteration, branches should be created off of dev in all repositories. Branch names should follow the convention `feature-{issue number}`, with the issue number corresponding to an issue in the Screenforce project in this screenforce-meta repo.
+
+Pull requests from feature branches to the dev branch are required for your code's inclusion in the Screenforce codebase. Your trainer or the product owner will review these PRs and approve or request changes.
+
 ## Code Quality and Style
+
+### Travis CI builds
+
+### Test coverage
 
 ### YML
 The convention for .yml files:
