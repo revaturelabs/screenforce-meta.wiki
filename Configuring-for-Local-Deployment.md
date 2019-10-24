@@ -32,4 +32,4 @@ The endpoints for all of these services are documented and available for manual 
 
 ## UI setup
 
-In the screening-ui folder, run `npm install` to set up environment. From your iteration lead, obtain the `aws-export.js` file necessary for Amplify to work, as well as the user email and password of the demo user for local development. Place the `aws-export.js` file into your `src` folder. Then run `ng build` and `ng serve` and validate that the application is running on port 4200. Log in with the demo user credentials. The user has full admin access to the UI. 
+In the screening-ui folder, run `npm install` to set up environment. From your iteration lead, obtain the `aws-exports.js` file necessary for Amplify to work, as well as the user email and password of the demo user for local development. Place the `aws-export.js` file into your `src` folder. Then run `ng build` and `ng serve` and validate that the application is running on port 4200. Log in with the demo user credentials. The user has full admin access to the UI. 
